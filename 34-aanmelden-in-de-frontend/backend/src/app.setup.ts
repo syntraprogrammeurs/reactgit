@@ -1,0 +1,16 @@
+import { INestApplication, ValidationPipe } from '@nestjs/common';
+
+// Instellingen die zowel de echte server als de tests gebruiken.
+export function configureApp(app: INestApplication): void {
+  app.enableCors({
+    origin: process.env.FRONTEND_URL ?? 'http://localhost:5173',
+  });
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  );
+}
